@@ -730,29 +730,36 @@
       }
     }
 
-    /* 来る前に知っておくと安心なこと */
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0;
+    /* 来る前に知っておくと安心なこと（アコーディオンFAQ） */
+    .faq-list {
       border-top: 1px solid var(--line-strong);
     }
 
-    .guide-item {
-      padding: 28px 0;
+    .faq-item {
       border-bottom: 1px solid var(--line);
     }
 
-    .guide-num {
-      display: block;
-      margin-bottom: 8px;
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 22px 4px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-num {
+      flex-shrink: 0;
       font-size: 0.75rem;
       letter-spacing: 0.16em;
       color: var(--accent-gold);
     }
 
-    .guide-title {
-      margin: 0 0 12px;
+    .faq-q {
       font-family: var(--font-serif);
       font-size: 1.1875rem;
       font-weight: 500;
@@ -760,8 +767,23 @@
       color: var(--ink-primary);
     }
 
-    .guide-text {
+    .faq-mark {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--accent-gold);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open ] .faq-mark {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
       margin: 0;
+      padding: 0 4px 24px 0;
       font-size: 0.9375rem;
       line-height: 1.9;
       color: var(--ink-secondary);
@@ -1121,16 +1143,8 @@
         font-size: 1.5rem;
       }
 
-      .guide-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 32px;
-        border-top: none;
-      }
-
-      .guide-item {
-        border-top: 1px solid var(--line-strong);
-        border-bottom: none;
-        padding: 24px 0 0;
+      .faq-item summary {
+        padding: 24px 4px;
       }
 
       .info-row {
@@ -1662,24 +1676,33 @@
             <p class="section-desc">初めてお越しになる方が迷わずに済むよう、当店の決まりごとをまとめました。</p>
           </div>
 
-          <div class="guide-grid">
-            <article class="guide-item">
-              <span class="guide-num tnum">01</span>
-              <h3 class="guide-title">カウンター十二席のみ</h3>
-              <p class="guide-text">全席に目が届き、揚げたてをそのままお出しできるよう、カウンター12席だけで営業しております。どの席でも鍋のすぐ前でお召し上がりいただけます。</p>
-            </article>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span class="faq-num tnum">Q1</span>
+                <span class="faq-q">席の予約はできますか？</span>
+                <span class="faq-mark" aria-hidden="true">＋</span>
+              </summary>
+              <p class="faq-a">お席のご予約は承っておらず、お並びいただいた順にご案内しております。時間帯によってお待ちいただく場合もございますが、どうぞご了承ください。</p>
+            </details>
 
-            <article class="guide-item">
-              <span class="guide-num tnum">02</span>
-              <h3 class="guide-title">お並びいただいた順にご案内</h3>
-              <p class="guide-text">お席のご予約は承っておらず、お並びいただいた順にご案内しております。時間帯によってお待ちいただく場合もございますが、どうぞご了承ください。</p>
-            </article>
+            <details class="faq-item">
+              <summary>
+                <span class="faq-num tnum">Q2</span>
+                <span class="faq-q">カウンターは何席ですか？</span>
+                <span class="faq-mark" aria-hidden="true">＋</span>
+              </summary>
+              <p class="faq-a">全席に目が届き、揚げたてをそのままお出しできるよう、カウンター12席だけで営業しております。どの席でも鍋のすぐ前でお召し上がりいただけます。</p>
+            </details>
 
-            <article class="guide-item">
-              <span class="guide-num tnum">03</span>
-              <h3 class="guide-title">お支払いは現金のみ</h3>
-              <p class="guide-text">お会計は現金のみでお願いしております。カードはご利用いただけませんので、ご来店前にご用意ください。</p>
-            </article>
+            <details class="faq-item">
+              <summary>
+                <span class="faq-num tnum">Q3</span>
+                <span class="faq-q">お支払いは現金のみですか？</span>
+                <span class="faq-mark" aria-hidden="true">＋</span>
+              </summary>
+              <p class="faq-a">お会計は現金のみでお願いしております。カードはご利用いただけませんので、ご来店前にご用意ください。</p>
+            </details>
           </div>
         </div>
       </section>
