@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>天ぷら 天すけ｜高円寺・1987年創業（試作サンプル）</title>
+  <meta name="description" content="JR高円寺駅北口から徒歩2分。1987年創業の天ぷら専門店「天すけ」の試作ホームページサンプルです。カウンター12席、名物の玉子天やお品書きの目安、営業時間、アクセスをご案内します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-kinari: #F7F4EE;
+      --bg-paper: #EFECE4;
+      --bg-card: #FAF8F4;
+      --ink-primary: #22201E;
+      --ink-secondary: #57534E;
+      --ink-muted: #68635C;
+      --accent-gold: #785D3B;
+      --accent-gold-tint: rgba(120, 93, 59, 0.1);
+      --line: rgba(34, 32, 30, 0.12);
+      --line-strong: rgba(34, 32, 30, 0.22);
+      --font-serif: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --sidebar-w: 204px;
+      --mobile-header-h: 56px;
+      --mobile-bar-h: 56px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-kinari);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink-primary);
+      background-color: var(--bg-kinari);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 180ms var(--ease), opacity 180ms var(--ease), border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* アンカー遷移時に固定ヘッダーと重ならないようにする */
+    section[id],
+    div[id] {
+      scroll-margin-top: 64px;
+    }
+
+    /* 試作サンプル帯 */
+    .sample-banner {
+      background-color: var(--ink-primary);
+      color: var(--bg-kinari);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      text-align: center;
+      position: relative;
+      z-index: 40;
+    }
+
+    /* スマホ・タブレット上部バー */
+    .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 36;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--mobile-header-h);
+      padding: 0 20px;
+      background-color: rgba(247, 244, 238, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink-primary);
+    }
+
+    .mobile-brand-sub {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .mobile-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mobile-en-link {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      padding: 4px 0;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--bg-paper);
+    }
+
+    /* ドロワーはヘッダー直下に固定表示し、スクロール位置に依存しない */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--mobile-header-h);
+      left: 0;
+      right: 0;
+      z-index: 35;
+      max-height: calc(100dvh - var(--mobile-header-h) - var(--mobile-bar-h));
+      overflow-y: auto;
+      background-color: var(--bg-kinari);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 12px 20px 20px;
+      box-shadow: 0 8px 24px rgba(34, 32, 30, 0.08);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .mobile-drawer-nav li {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-drawer-nav li:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-drawer-nav a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      letter-spacing: 0.08em;
+    }
+
+    .mobile-drawer-nav .nav-en {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+
+    /* PC固定左サイドバー（1024px以上） */
+    .sidebar {
+      display: none;
+    }
+
+    /* メイン領域 */
+    .site-main {
+      width: 100%;
+    }
+
+    /* ヒーロー：写真主役、文字最小限、ボタンなし */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 76svh;
+      display: flex;
+      align-items: flex-end;
+      background-color: #1F1D1B;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% 48%;
+    }
+
+    /* 写真の明度を壊さず、文字の下だけ静かに沈める単色ニュートラルベール */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(24, 22, 20, 0.78) 0%,
+        rgba(24, 22, 20, 0.36) 44%,
+        rgba(24, 22, 20, 0.12) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 64px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      color: #FAF8F4;
+    }
+
+    .hero-mark {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      line-height: 1.25;
+      margin: 0;
+      align-self: flex-start;
+    }
+
+    .hero-mark-sub {
+      display: block;
+      font-size: 0.8125rem;
+      letter-spacing: 0.22em;
+      color: rgba(250, 248, 244, 0.8);
+      margin-left: 12px;
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 28rem;
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.08em;
+      color: rgba(250, 248, 244, 0.94);
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      z-index: 2;
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: rgba(250, 248, 244, 0.76);
+    }
+
+    /* ヒーロー直下のお知らせ枠・基本案内 */
+    .notice-section {
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .notice-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .notice-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+
+    .notice-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: var(--ink-primary);
+    }
+
+    .notice-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .notice-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .notice-placeholder {
+      color: var(--ink-secondary);
+    }
+
+    /* 創業・掲載実績の静かなライン */
+    .facts-strip {
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg-kinari);
+    }
+
+    .facts-strip-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 28px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .facts-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .facts-label {
+      color: var(--accent-gold);
+      letter-spacing: 0.06em;
+    }
+
+    /* 共通セクションコンテナ＆統一された型 */
+    .section {
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      max-width: 40rem;
+    }
+
+    .section-eyebrow {
+      display: block;
+      margin: 0 0 12px;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      text-transform: lowercase;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--ink-secondary);
+    }
+
+    /* 写真キャプション */
+    .photo-caption {
+      margin: 8px 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* hōsa型：写真と生成り色面の交互配置 */
+    .editorial-section {
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .editorial-stack {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    .editorial-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: center;
+    }
+
+    .editorial-media {
+      position: relative;
+      margin: 0;
+    }
+
+    .editorial-photo-main {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .editorial-photo-tendon {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    /* 重なるサブ写真（hōsa型の奥行き） */
+    .editorial-photo-overlap {
+      position: relative;
+      width: 44%;
+      max-width: 240px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      margin: -48px auto 0 16px;
+      border: 4px solid var(--bg-kinari);
+      z-index: 2;
+    }
+
+    .editorial-plane {
+      position: relative;
+      background-color: var(--bg-paper);
+      padding: 36px 24px 40px;
+      margin-top: 20px;
+    }
+
+    .editorial-plane .section-title {
+      font-size: 1.5rem;
+    }
+
+    .editorial-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.95;
+      color: var(--ink-secondary);
+    }
+
+    .editorial-body + .editorial-body {
+      margin-top: 16px;
+    }
+
+    .editorial-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--accent-gold);
+      font-family: var(--font-serif);
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-primary);
+    }
+
+    .editorial-link:hover {
+      color: var(--accent-gold);
+    }
+
+    /* 要所の縦書きアクセント */
+    .vertical-note {
+      display: none;
+    }
+
+    /* お品書き：区分見出し＋ドットリーダー＋右揃え価格 */
+    .menu-wrap {
+      max-width: 780px;
+    }
+
+    .menu-group + .menu-group {
+      margin-top: 40px;
+    }
+
+    .menu-group-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .menu-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+    }
+
+    .menu-name-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .menu-name {
+      font-family: var(--font-serif);
+      font-size: 1.1875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .menu-badge {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border: 1px solid var(--accent-gold);
+      border-radius: 2px;
+      background-color: var(--accent-gold-tint);
+      color: var(--accent-gold);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .menu-leader {
+      flex: 1 1 auto;
+      min-width: 12px;
+      height: 2px;
+      margin: 0 12px 4px;
+      align-self: baseline;
+      background-image: radial-gradient(circle, rgba(34, 32, 30, 0.42) 0.9px, transparent 1.1px);
+      background-size: 6px 2px;
+      background-repeat: repeat-x;
+      background-position: left center;
+    }
+
+    .menu-price {
+      flex-shrink: 0;
+      min-width: 5.25rem;
+      text-align: right;
+      white-space: nowrap;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .menu-price-num {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .menu-price-unit {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-left: 4px;
+    }
+
+    .menu-sub {
+      margin: 8px 0 0;
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+
+    .menu-dinner-box {
+      margin-top: 40px;
+      padding: 20px 24px;
+      background-color: var(--bg-paper);
+      border-left: 2px solid var(--accent-gold);
+    }
+
+    .menu-dinner-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+    }
+
+    .menu-dinner-text {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+    }
+
+    .menu-footnote {
+      margin: 20px 0 0;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+
+    /* 375px以下のスマホでメニュー行（バッジ＋リーダー＋価格）が崩れない調整 */
+    @media (max-width: 420px) {
+      .menu-name-group {
+        gap: 6px;
+      }
+
+      .menu-name {
+        font-size: 1.0625rem;
+        letter-spacing: 0.04em;
+      }
+
+      .menu-badge {
+        font-size: 0.6875rem;
+        padding: 2px 6px;
+        letter-spacing: 0.04em;
+      }
+
+      .menu-leader {
+        margin: 0 8px 4px;
+        min-width: 10px;
+      }
+
+      .menu-price {
+        min-width: 4.5rem;
+      }
+
+      .menu-price-num {
+        font-size: 1.25rem;
+      }
+
+      .en-menu-list .menu-name {
+        font-size: 0.9375rem;
+      }
+
+      .en-menu-list .menu-price {
+        min-width: 4.75rem;
+      }
+
+      .en-menu-list .menu-price-num {
+        font-size: 1.125rem;
+      }
+    }
+
+    /* 来る前に知っておくと安心なこと */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .guide-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .guide-num {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+    }
+
+    .guide-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.1875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+    }
+
+    .guide-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--ink-secondary);
+    }
+
+    /* 店舗情報・アクセス（情報＋Googleマップ埋め込み） */
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .info-list {
+      margin: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-row dt {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .info-row dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--ink-primary);
+    }
+
+    .info-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .tel-inline {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+    }
+
+    .tel-inline:hover {
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .action-note {
+      margin: 12px 0 0;
+      font-size: 0.8125rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-primary {
+      background-color: var(--ink-primary);
+      color: var(--bg-kinari);
+      border: 1px solid var(--ink-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #36322E;
+      border-color: #36322E;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-paper);
+      border-color: var(--accent-gold);
+    }
+
+    .access-map-wrap {
+      margin: 0;
+    }
+
+    .access-map-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-paper);
+      overflow: hidden;
+    }
+
+    .access-map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .access-map-note {
+      margin: 12px 0 0;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+
+    /* English Section */
+    .english-section {
+      background-color: var(--bg-kinari);
+    }
+
+    .english-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .en-subhead {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+    }
+
+    .en-group + .en-group {
+      margin-top: 28px;
+    }
+
+    .en-group-title {
+      margin: 0 0 8px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+    }
+
+    .en-menu-list .menu-item {
+      padding: 16px 0;
+    }
+
+    .en-menu-list .menu-name {
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .en-menu-list .menu-price {
+      min-width: 5.5rem;
+    }
+
+    .en-menu-list .menu-price-num {
+      font-size: 1.25rem;
+    }
+
+    /* フッター（生成りの面） */
+    .site-footer {
+      background-color: var(--bg-paper);
+      padding: 56px 24px 96px;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      margin: 0 0 12px;
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.9;
+      color: var(--ink-secondary);
+    }
+
+    .footer-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .footer-nav a {
+      font-family: var(--font-serif);
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-notices {
+      padding-top: 28px;
+      font-size: 0.8125rem;
+      line-height: 1.85;
+      color: var(--ink-muted);
+    }
+
+    .footer-notices p {
+      margin: 0;
+    }
+
+    .footer-notices p + p {
+      margin-top: 8px;
+    }
+
+    .footer-notice-strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* スマホ下部固定バー：左＝地図（主・塗り）、右＝電話（従・白地） */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 36;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      height: var(--mobile-bar-h);
+      background-color: var(--bg-kinari);
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .mobile-bottom-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .mobile-bottom-btn--primary {
+      background-color: var(--ink-primary);
+      color: var(--bg-kinari);
+    }
+
+    .mobile-bottom-btn--primary:active {
+      background-color: #36322E;
+    }
+
+    .mobile-bottom-btn--secondary {
+      background-color: var(--bg-kinari);
+      color: var(--ink-primary);
+      border-left: 1px solid var(--line);
+    }
+
+    .mobile-bottom-btn--secondary:active {
+      background-color: var(--bg-paper);
+    }
+
+    /* タブレット以上（768px〜） */
+    @media (min-width: 768px) {
+      .hero {
+        min-height: 82svh;
+      }
+
+      .hero-inner {
+        padding: 80px 48px 64px;
+      }
+
+      .hero-mark {
+        font-size: 2.75rem;
+      }
+
+      .notice-inner {
+        padding: 24px 48px;
+        grid-template-columns: 96px 1fr;
+        align-items: baseline;
+        gap: 24px;
+      }
+
+      .notice-item {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 16px;
+      }
+
+      .notice-tag {
+        min-width: 72px;
+      }
+
+      .facts-strip-inner {
+        padding: 16px 48px;
+      }
+
+      .section,
+      .editorial-section {
+        padding: 96px 48px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .menu-name {
+        font-size: 1.25rem;
+      }
+
+      .menu-price-num {
+        font-size: 1.5rem;
+      }
+
+      .guide-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        border-top: none;
+      }
+
+      .guide-item {
+        border-top: 1px solid var(--line-strong);
+        border-bottom: none;
+        padding: 24px 0 0;
+      }
+
+      .info-row {
+        grid-template-columns: 132px 1fr;
+        gap: 16px;
+      }
+
+      .access-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+      }
+
+      .access-map-frame {
+        min-height: 360px;
+      }
+
+      .english-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+      }
+
+      .footer-nav {
+        flex-direction: column;
+        gap: 12px;
+        justify-self: end;
+      }
+    }
+
+    /* PC（1024px〜）：左固定サイドバー＋写真と生成り色面の交互配置 */
+    @media (min-width: 1024px) {
+      section[id],
+      div[id] {
+        scroll-margin-top: 24px;
+      }
+
+      .mobile-header,
+      .mobile-drawer,
+      .mobile-bottom-bar {
+        display: none !important;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        padding: 36px 20px 28px;
+        background-color: var(--bg-kinari);
+        border-right: 1px solid var(--line);
+        z-index: 30;
+      }
+
+      .sidebar-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sidebar-logo {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-family: var(--font-serif);
+        font-size: 1.375rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        line-height: 1.3;
+        color: var(--ink-primary);
+      }
+
+      .sidebar-since {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        color: var(--ink-muted);
+      }
+
+      .sidebar-nav {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sidebar-nav a {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        height: 36px;
+        font-family: var(--font-serif);
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-secondary);
+      }
+
+      .sidebar-nav a:hover {
+        color: var(--accent-gold);
+      }
+
+      .sidebar-nav .nav-en {
+        font-family: var(--font-sans);
+        font-size: 0.6875rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-muted);
+      }
+
+      .sidebar-footer {
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 0.75rem;
+        color: var(--ink-secondary);
+      }
+
+      .sidebar-map-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 10px;
+        border-radius: 4px;
+        background-color: var(--ink-primary);
+        color: var(--bg-kinari);
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+        text-align: center;
+      }
+
+      .sidebar-map-cta:hover {
+        background-color: #36322E;
+      }
+
+      .sidebar-station {
+        line-height: 1.5;
+        color: var(--ink-secondary);
+      }
+
+      .sidebar-tel-wrap {
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--ink-muted);
+        line-height: 1.5;
+      }
+
+      .sidebar-tel {
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        color: var(--ink-secondary);
+      }
+
+      .sidebar-tel:hover {
+        color: var(--accent-gold);
+      }
+
+      .sidebar-tel-note {
+        font-size: 0.6875rem;
+        color: var(--ink-muted);
+      }
+
+      .site-frame {
+        margin-left: var(--sidebar-w);
+      }
+
+      .hero {
+        min-height: calc(100svh - 36px);
+      }
+
+      .hero-inner {
+        padding: 80px 64px 72px;
+      }
+
+      .hero-mark {
+        font-size: 3.25rem;
+      }
+
+      .hero-lead {
+        font-size: 1.125rem;
+      }
+
+      .notice-inner {
+        padding: 24px 64px;
+      }
+
+      .facts-strip-inner {
+        padding: 16px 64px;
+      }
+
+      .section,
+      .editorial-section {
+        padding: 120px 64px;
+      }
+
+      .editorial-stack {
+        gap: 112px;
+      }
+
+      .editorial-pair {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 0;
+      }
+
+      .editorial-pair--reverse {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+
+      .editorial-pair--reverse .editorial-media {
+        order: 2;
+      }
+
+      .editorial-pair--reverse .editorial-plane {
+        order: 1;
+      }
+
+      .editorial-plane {
+        margin-top: 0;
+        margin-left: -32px;
+        padding: 56px 64px 56px 72px;
+        z-index: 1;
+      }
+
+      .editorial-pair--reverse .editorial-plane {
+        margin-left: 0;
+        margin-right: -32px;
+        padding: 56px 72px 56px 64px;
+      }
+
+      .editorial-photo-overlap {
+        margin: -64px auto 0 24px;
+        width: 46%;
+        max-width: 256px;
+      }
+
+      .vertical-note {
+        display: block;
+        position: absolute;
+        top: 40px;
+        right: 24px;
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-family: var(--font-serif);
+        font-size: 0.75rem;
+        letter-spacing: 0.24em;
+        color: var(--accent-gold);
+      }
+
+      .editorial-pair--reverse .vertical-note {
+        right: auto;
+        left: 24px;
+      }
+
+      .site-footer {
+        padding: 72px 64px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PC固定左サイドバー -->
+  <aside class="sidebar" aria-label="サイトナビゲーション">
+    <div class="sidebar-brand">
+      <a href="#top" class="sidebar-logo">天ぷら 天すけ</a>
+      <span class="sidebar-since tnum">高円寺・1987年</span>
+    </div>
+
+    <nav aria-label="主要セクション">
+      <ul class="sidebar-nav">
+        <li><a href="#notice"><span>お知らせ</span><span class="nav-en">notice</span></a></li>
+        <li><a href="#craft"><span>名物と技</span><span class="nav-en">craft</span></a></li>
+        <li><a href="#menu"><span>お品書き</span><span class="nav-en">menu</span></a></li>
+        <li><a href="#guide"><span>来店前のご案内</span><span class="nav-en">guide</span></a></li>
+        <li><a href="#access"><span>営業時間・場所</span><span class="nav-en">access</span></a></li>
+        <li><a href="#english"><span>English</span><span class="nav-en">en</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="sidebar-map-cta" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7%20%E3%83%97%E3%83%A9%E3%82%B6%E9%AB%98%E5%86%86%E5%AF%BA1F" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+        <span>Googleマップで道順を開く</span>
+      </a>
+      <span class="sidebar-station">高円寺駅北口 徒歩2分</span>
+      <div class="sidebar-tel-wrap">
+        <a href="tel:03-3223-8505" class="sidebar-tel tnum">電話 03-3223-8505</a>
+        <span class="sidebar-tel-note">※営業中は出られない場合があります</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="site-frame" id="top">
+    <!-- 試作サンプル明記帯 -->
+    <div class="sample-banner" role="note">
+      これは営業用に制作した試作サンプルです（店舗公式サイトではありません）
+    </div>
+
+    <!-- スマホ・タブレット用上部バー -->
+    <header class="mobile-header" id="mobileHeader">
+      <a href="#top" class="mobile-brand">
+        <span>天すけ</span>
+        <span class="mobile-brand-sub">高円寺</span>
+      </a>
+      <div class="mobile-header-actions">
+        <a href="#english" class="mobile-en-link">English</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+          <span>目次</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="モバイルナビゲーション">
+      <ul class="mobile-drawer-nav">
+        <li><a href="#notice"><span>お知らせ</span><span class="nav-en">notice</span></a></li>
+        <li><a href="#craft"><span>名物と技</span><span class="nav-en">craft</span></a></li>
+        <li><a href="#menu"><span>お品書き</span><span class="nav-en">menu</span></a></li>
+        <li><a href="#guide"><span>来店前のご案内</span><span class="nav-en">before visiting</span></a></li>
+        <li><a href="#access"><span>営業時間・場所</span><span class="nav-en">hours &amp; access</span></a></li>
+        <li><a href="#english"><span>English Guide</span><span class="nav-en">for visitors</span></a></li>
+      </ul>
+    </nav>
+
+    <main class="site-main">
+      <!-- ヒーロー：写真主役、文字最小限、ボタンなし -->
+      <section class="hero" aria-label="天ぷら 天すけ">
+        <figure class="hero-media">
+          <img src="img/teishoku.jpg" alt="揚げたての天ぷら定食のイメージ写真" width="1280" height="850">
+        </figure>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <h1 class="hero-mark">
+            <span class="hero-mark-sub">高円寺 天ぷら</span>
+            天すけ
+          </h1>
+          <p class="hero-lead">カウンター十二席。<br>揚げたてを一品ずつ。</p>
+        </div>
+        <p class="hero-caption">写真はイメージです</p>
+      </section>
+
+      <!-- お知らせ枠（ヒーロー直下） -->
+      <section class="notice-section" id="notice" aria-label="お知らせと営業案内">
+        <div class="notice-inner tnum">
+          <span class="notice-label">お知らせ</span>
+          <ul class="notice-list">
+            <li class="notice-item">
+              <span class="notice-tag">営業案内</span>
+              <span>昼 12:00〜14:45（土日祝は 15:00まで）／夜 18:00〜22:00頃・月曜定休（祝日の場合は翌火曜）</span>
+            </li>
+            <li class="notice-item">
+              <span class="notice-tag">ご来店前に</span>
+              <span>JR高円寺駅北口より徒歩2分。お並びいただいた順にご案内しております（現金のみ）。</span>
+            </li>
+            <li class="notice-item">
+              <span class="notice-tag">臨時休業</span>
+              <span class="notice-placeholder">臨時休業のお知らせはここに掲載します。</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 創業・掲載実績の静かなライン -->
+      <div class="facts-strip" aria-label="創業と掲載実績">
+        <div class="facts-strip-inner tnum">
+          <div class="facts-item">
+            <span class="facts-label">創業</span>
+            <span>1987年</span>
+          </div>
+          <div class="facts-item">
+            <span class="facts-label">掲載・選出</span>
+            <span>ミシュランガイド東京2024 ビブグルマン／食べログ 天ぷら百名店2022</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 名物と特徴：写真と生成り色面の交互配置 -->
+      <section class="editorial-section" id="craft">
+        <div class="editorial-stack">
+          <!-- ペア1：左に写真（2枚重ね）、右に生成り面 -->
+          <div class="editorial-pair">
+            <figure class="editorial-media">
+              <img class="editorial-photo-main" src="img/teishoku.jpg" alt="カウンターでお出しする天ぷら定食のイメージ写真" width="1280" height="850" loading="lazy">
+              <img class="editorial-photo-overlap" src="img/tendon.jpg" alt="揚げたての天丼のイメージ写真" width="640" height="480" loading="lazy">
+              <figcaption class="photo-caption">写真はイメージです</figcaption>
+            </figure>
+            <div class="editorial-plane">
+              <span class="vertical-note" aria-hidden="true">一品ずつ、目の前で</span>
+              <span class="section-eyebrow">craft</span>
+              <h2 class="section-title">カウンター十二席、揚げたてを一品ずつ</h2>
+              <p class="editorial-body">当店のお席はカウンターの12席だけです。店主の栗原延幸が全席に目を配り、揚げたてを一番よい状態でお出しできる数にしています。大皿にはまとめず、鍋から上がった順に一品ずつ目の前へお出しします。</p>
+              <p class="editorial-body">1987年の創業から、JR高円寺駅の北口を出て歩いて2分の場所で続けております。</p>
+            </div>
+          </div>
+
+          <!-- ペア2：左に生成り面、右に写真（左右反転） -->
+          <div class="editorial-pair editorial-pair--reverse">
+            <figure class="editorial-media">
+              <img class="editorial-photo-tendon" src="img/tendon.jpg" alt="天丼のイメージ写真" width="640" height="480" loading="lazy">
+              <figcaption class="photo-caption">写真はイメージです</figcaption>
+            </figure>
+            <div class="editorial-plane">
+              <span class="vertical-note" aria-hidden="true">名物、玉子天</span>
+              <span class="section-eyebrow">specialty</span>
+              <h2 class="section-title">生玉子を油へ割り入れ、半熟に揚げ上げる玉子天</h2>
+              <p class="editorial-body">当店の名物は玉子天です。生玉子をそのまま油へ割り入れ、半熟に揚げ上げてカウンターの目の前でお出しします。</p>
+              <p class="editorial-body">一品ずつお出しするランチにも、天丼にも玉子天が入る品をご用意しています。初めてお越しの方は、まず玉子ランチか玉子天丼からどうぞ。</p>
+              <a href="#menu" class="editorial-link">お品書きを見る</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- お品書き：区分見出し＋ドットリーダー＋右揃え価格＋アンカリング -->
+      <section class="section" id="menu">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-eyebrow">menu</span>
+            <h2 class="section-title">お品書き</h2>
+            <p class="section-desc">主な品と税込価格の目安です。最新の価格は店頭のお品書きでご確認ください。</p>
+          </div>
+
+          <div class="menu-wrap">
+            <!-- 天丼（先頭に海老天丼2,100円のアンカリングを維持） -->
+            <div class="menu-group">
+              <h3 class="menu-group-title">天丼</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-row">
+                    <div class="menu-name-group">
+                      <span class="menu-name">海老天丼</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-price"><span class="menu-price-num">2,100</span><span class="menu-price-unit">円</span></span>
+                  </div>
+                  <p class="menu-sub">海老の天ぷらをのせた天丼</p>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-row">
+                    <div class="menu-name-group">
+                      <span class="menu-name">玉子天丼</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-price"><span class="menu-price-num">1,900</span><span class="menu-price-unit">円</span></span>
+                  </div>
+                  <p class="menu-sub">生玉子を半熟に揚げ上げた名物の玉子天をのせた天丼</p>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-row">
+                    <div class="menu-name-group">
+                      <span class="menu-name">天丼</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">円</span></span>
+                  </div>
+                  <p class="menu-sub">揚げたての天ぷらを丼で</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 名物 -->
+            <div class="menu-group">
+              <h3 class="menu-group-title">名物</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-row">
+                    <div class="menu-name-group">
+                      <span class="menu-name">玉子ランチ</span>
+                      <span class="menu-badge">名物</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">円</span></span>
+                  </div>
+                  <p class="menu-sub">生玉子から半熟に揚げ上げる玉子天付き。揚げたてをカウンターで一品ずつお出しします</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ランチ・定食 -->
+            <div class="menu-group">
+              <h3 class="menu-group-title">ランチ・定食</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-row">
+                    <div class="menu-name-group">
+                      <span class="menu-name">Aランチ</span>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-price"><span class="menu-price-num">1,600</span><span class="menu-price-unit">円</span></span>
+                  </div>
+                  <p class="menu-sub">カウンターで揚げたてを一品ずつお出しするランチ</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 夜の部のお品書き枠（捏造せず取材後掲載の枠） -->
+            <div class="menu-dinner-box">
+              <h3 class="menu-dinner-title">夜の部のお品書き</h3>
+              <p class="menu-dinner-text">夜のお品書きは取材後に掲載します。</p>
+            </div>
+
+            <p class="menu-footnote">※ 表示価格は税込の目安です。変更される場合があります。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 来る前に知っておくと安心なこと -->
+      <section class="section" id="guide">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-eyebrow">before visiting</span>
+            <h2 class="section-title">来る前に知っておくと安心なこと</h2>
+            <p class="section-desc">初めてお越しになる方が迷わずに済むよう、当店の決まりごとをまとめました。</p>
+          </div>
+
+          <div class="guide-grid">
+            <article class="guide-item">
+              <span class="guide-num tnum">01</span>
+              <h3 class="guide-title">カウンター十二席のみ</h3>
+              <p class="guide-text">全席に目が届き、揚げたてをそのままお出しできるよう、カウンター12席だけで営業しております。どの席でも鍋のすぐ前でお召し上がりいただけます。</p>
+            </article>
+
+            <article class="guide-item">
+              <span class="guide-num tnum">02</span>
+              <h3 class="guide-title">お並びいただいた順にご案内</h3>
+              <p class="guide-text">お席のご予約は承っておらず、お並びいただいた順にご案内しております。時間帯によってお待ちいただく場合もございますが、どうぞご了承ください。</p>
+            </article>
+
+            <article class="guide-item">
+              <span class="guide-num tnum">03</span>
+              <h3 class="guide-title">お支払いは現金のみ</h3>
+              <p class="guide-text">お会計は現金のみでお願いしております。カードはご利用いただけませんので、ご来店前にご用意ください。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 営業時間・アクセス -->
+      <section class="section" id="access">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-eyebrow">hours &amp; access</span>
+            <h2 class="section-title">営業時間と場所</h2>
+            <p class="section-desc">JR高円寺駅の北口から歩いて2分。プラザ高円寺の1階です。</p>
+          </div>
+
+          <div class="access-grid">
+            <div>
+              <dl class="info-list tnum">
+                <div class="info-row">
+                  <dt>店名</dt>
+                  <dd>天ぷら 天すけ（てんすけ）</dd>
+                </div>
+                <div class="info-row">
+                  <dt>店主・創業</dt>
+                  <dd>栗原 延幸／1987年創業</dd>
+                </div>
+                <div class="info-row">
+                  <dt>昼の部</dt>
+                  <dd>12:00〜14:45（土日祝は 15:00まで）</dd>
+                </div>
+                <div class="info-row">
+                  <dt>夜の部</dt>
+                  <dd>
+                    18:00〜22:00頃
+                    <span class="info-note">※ 最新の営業時間はご来店前にご確認ください。</span>
+                  </dd>
+                </div>
+                <div class="info-row">
+                  <dt>定休日</dt>
+                  <dd>月曜（祝日の場合は翌火曜）</dd>
+                </div>
+                <div class="info-row">
+                  <dt>住所</dt>
+                  <dd>東京都杉並区高円寺北3-22-7 プラザ高円寺1F<span class="info-note">JR高円寺駅 北口より徒歩2分</span></dd>
+                </div>
+                <div class="info-row">
+                  <dt>電話</dt>
+                  <dd>
+                    <a href="tel:03-3223-8505" class="tel-inline">03-3223-8505</a>
+                    <span class="info-note">※ 営業中は出られない場合があります。</span>
+                  </dd>
+                </div>
+                <div class="info-row">
+                  <dt>席・支払い</dt>
+                  <dd>カウンター12席／お並び順でのご案内（予約不可）／現金のみ（カード不可）</dd>
+                </div>
+              </dl>
+
+              <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7%20%E3%83%97%E3%83%A9%E3%82%B6%E9%AB%98%E5%86%86%E5%AF%BA1F" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>Googleマップで道順を開く</span>
+                </a>
+                <a href="tel:03-3223-8505" class="btn-secondary tnum">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>電話する（03-3223-8505）</span>
+                </a>
+              </div>
+              <p class="action-note">※ ご予約は承っておりません。営業中は電話に出られない場合があります。</p>
+            </div>
+
+            <div class="access-map-wrap">
+              <div class="access-map-frame">
+                <iframe
+                  title="天ぷら 天すけの地図（東京都杉並区高円寺北3-22-7）"
+                  src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="access-map-note">東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口より徒歩2分）</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 外国人客向け英語セクション -->
+      <section class="section english-section" id="english" lang="en">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-eyebrow">for visitors</span>
+            <h2 class="section-title">English Guide</h2>
+            <p class="section-desc">Tempura Tensuke is our 12-seat counter tempura shop in Koenji, open since 1987. We fry each piece fresh and serve it one by one at the counter, including our signature Tamago-ten (a fresh egg cracked directly into the hot oil, fried to a runny yolk).</p>
+          </div>
+
+          <div class="english-grid">
+            <div>
+              <h3 class="en-subhead">Menu (guide prices, tax included)</h3>
+
+              <div class="en-group">
+                <h4 class="en-group-title">Tendon</h4>
+                <ul class="menu-list en-menu-list">
+                  <li class="menu-item">
+                    <div class="menu-row">
+                      <div class="menu-name-group">
+                        <span class="menu-name">Ebi Tendon</span>
+                      </div>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price"><span class="menu-price-num">2,100</span><span class="menu-price-unit">JPY</span></span>
+                    </div>
+                    <p class="menu-sub">Prawn tempura rice bowl</p>
+                  </li>
+
+                  <li class="menu-item">
+                    <div class="menu-row">
+                      <div class="menu-name-group">
+                        <span class="menu-name">Tamago Tendon</span>
+                      </div>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price"><span class="menu-price-num">1,900</span><span class="menu-price-unit">JPY</span></span>
+                    </div>
+                    <p class="menu-sub">Tempura rice bowl with Tamago-ten (fresh egg cracked directly into the hot oil, fried to a runny yolk)</p>
+                  </li>
+
+                  <li class="menu-item">
+                    <div class="menu-row">
+                      <div class="menu-name-group">
+                        <span class="menu-name">Tendon</span>
+                      </div>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">JPY</span></span>
+                    </div>
+                    <p class="menu-sub">Tempura rice bowl</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="en-group">
+                <h4 class="en-group-title">Signature</h4>
+                <ul class="menu-list en-menu-list">
+                  <li class="menu-item">
+                    <div class="menu-row">
+                      <div class="menu-name-group">
+                        <span class="menu-name">Tamago Lunch</span>
+                        <span class="menu-badge">Signature</span>
+                      </div>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">JPY</span></span>
+                    </div>
+                    <p class="menu-sub">Includes Tamago-ten (fresh egg cracked directly into the hot oil, fried to a runny yolk), served piece by piece</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="en-group">
+                <h4 class="en-group-title">Lunch Set</h4>
+                <ul class="menu-list en-menu-list">
+                  <li class="menu-item">
+                    <div class="menu-row">
+                      <div class="menu-name-group">
+                        <span class="menu-name">A Lunch</span>
+                      </div>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price"><span class="menu-price-num">1,600</span><span class="menu-price-unit">JPY</span></span>
+                    </div>
+                    <p class="menu-sub">Counter lunch served piece by piece</p>
+                  </li>
+                </ul>
+              </div>
+
+              <p class="menu-footnote">Prices are tax-included guides and subject to change. Evening menu will be published after confirmation with the shop.</p>
+            </div>
+
+            <div>
+              <h3 class="en-subhead">Hours &amp; Access</h3>
+              <dl class="info-list tnum">
+                <div class="info-row">
+                  <dt>Lunch</dt>
+                  <dd>12:00–14:45 (Sat, Sun &amp; Holidays until 15:00)</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Dinner</dt>
+                  <dd>
+                    18:00–around 22:00
+                    <span class="info-note">Please check latest hours before visiting.</span>
+                  </dd>
+                </div>
+                <div class="info-row">
+                  <dt>Closed</dt>
+                  <dd>Mondays (following Tuesday if Monday is a national holiday)</dd>
+                </div>
+                <div class="info-row">
+                  <dt>Address</dt>
+                  <dd>Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo<span class="info-note">2-minute walk from JR Koenji Station North Exit</span></dd>
+                </div>
+                <div class="info-row">
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href="tel:03-3223-8505" class="tel-inline">03-3223-8505</a>
+                    <span class="info-note">We may not be able to answer during service hours.</span>
+                  </dd>
+                </div>
+                <div class="info-row">
+                  <dt>Good to know</dt>
+                  <dd>12 counter seats · Seated in order of arrival (no reservations) · Cash only (no credit cards)</dd>
+                </div>
+              </dl>
+
+              <div class="action-row">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7%20%E3%83%97%E3%83%A9%E3%82%B6%E9%AB%98%E5%86%86%E5%AF%BA1F" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>Open directions in Google Maps</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- フッター（生成りの面） -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">天ぷら 天すけ</p>
+            <p class="footer-meta tnum">
+              東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口 徒歩2分）<br>
+              電話：<a href="tel:03-3223-8505">03-3223-8505</a>（営業中は出られない場合があります）／月曜定休（祝日の場合は翌火曜）
+            </p>
+          </div>
+          <ul class="footer-nav">
+            <li><a href="#notice">お知らせ</a></li>
+            <li><a href="#craft">名物と技</a></li>
+            <li><a href="#menu">お品書き</a></li>
+            <li><a href="#guide">来店前のご案内</a></li>
+            <li><a href="#access">営業時間・場所</a></li>
+            <li><a href="#english">English Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-notices">
+          <p class="footer-notice-strong">これは営業用に制作した試作サンプルです（店舗公式サイトではありません）。</p>
+          <p>写真は試作用のフリー素材です。実店舗の写真に差し替えて納品します。</p>
+          <p>表示の価格や営業時間は変更される場合があります。</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- スマホ下部固定バー：左＝地図（主・塗り）、右＝電話（従・白地） -->
+  <div class="mobile-bottom-bar" aria-label="クイックアクション">
+    <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7%20%E3%83%97%E3%83%A9%E3%82%B6%E9%AB%98%E5%86%86%E5%AF%BA1F" target="_blank" rel="noopener noreferrer" class="mobile-bottom-btn mobile-bottom-btn--primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      <span>Googleマップで道順を開く</span>
+    </a>
+    <a href="tel:03-3223-8505" class="mobile-bottom-btn mobile-bottom-btn--secondary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>電話する</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var header = document.getElementById('mobileHeader');
+      var toggle = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (!toggle || !drawer) return;
+
+      function positionDrawer() {
+        if (!header) return;
+        var rect = header.getBoundingClientRect();
+        var top = Math.max(0, Math.round(rect.bottom));
+        drawer.style.top = top + 'px';
+        drawer.style.maxHeight = 'calc(100dvh - ' + (top + 56) + 'px)';
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      toggle.addEventListener('click', function () {
+        var open = drawer.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          positionDrawer();
+        }
+      });
+
+      window.addEventListener('scroll', function () {
+        if (drawer.classList.contains('is-open')) {
+          positionDrawer();
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', function () {
+        if (drawer.classList.contains('is-open')) {
+          positionDrawer();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          closeDrawer();
+          toggle.focus();
+        }
+      });
+
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+    })();
+  </script>
+</body>
+</html>
