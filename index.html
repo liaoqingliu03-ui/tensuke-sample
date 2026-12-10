@@ -226,7 +226,7 @@
     .hero {
       position: relative;
       width: 100%;
-      min-height: 76svh;
+      min-height: 62svh;
       display: flex;
       align-items: flex-end;
       background-color: #1F1D1B;
@@ -717,17 +717,8 @@
         font-size: 1.25rem;
       }
 
-      .en-menu-list .menu-name {
-        font-size: 0.9375rem;
-      }
 
-      .en-menu-list .menu-price {
-        min-width: 4.75rem;
-      }
 
-      .en-menu-list .menu-price-num {
-        font-size: 1.125rem;
-      }
     }
 
     /* 来る前に知っておくと安心なこと（アコーディオンFAQ） */
@@ -921,57 +912,6 @@
       color: var(--ink-muted);
     }
 
-    /* English Section */
-    .english-section {
-      background-color: var(--bg-kinari);
-    }
-
-    .english-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .en-subhead {
-      margin: 0 0 16px;
-      font-family: var(--font-serif);
-      font-size: 1.125rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--ink-primary);
-    }
-
-    .en-group + .en-group {
-      margin-top: 28px;
-    }
-
-    .en-group-title {
-      margin: 0 0 8px;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      color: var(--accent-gold);
-    }
-
-    .en-menu-list .menu-item {
-      padding: 16px 0;
-    }
-
-    .en-menu-list .menu-name {
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-    }
-
-    .en-menu-list .menu-price {
-      min-width: 5.5rem;
-    }
-
-    .en-menu-list .menu-price-num {
-      font-size: 1.25rem;
-    }
-
     /* フッター（生成りの面） */
     .site-footer {
       background-color: var(--bg-paper);
@@ -1091,6 +1031,134 @@
       background-color: var(--bg-paper);
     }
 
+
+    /* 開いた瞬間に全部見える目次（スマホ・タブレット。PCは左サイドバーが常時目次） */
+    .toc-firstview {
+      background-color: var(--bg-kinari);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 12px 16px 14px;
+    }
+    .toc-firstview-label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+    .toc-firstview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .toc-firstview-list a,
+    .toc-firstview-list button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 6px 4px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      font-family: var(--font-serif);
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      color: var(--ink-primary);
+      cursor: pointer;
+      width: 100%;
+    }
+    .toc-firstview-list a:active,
+    .toc-firstview-list button:active {
+      background-color: var(--bg-paper);
+    }
+    .toc-firstview-list .toc-lang {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* ハンバーガー（三本線）アイコン */
+    .hamburger {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 16px;
+    }
+    .hamburger span {
+      display: block;
+      height: 1.5px;
+      background-color: currentColor;
+      border-radius: 1px;
+    }
+
+    /* 言語切替ボタン */
+    .lang-toggle {
+      font-family: var(--font-sans);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+    .sidebar-lang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--accent-gold);
+      border-radius: 4px;
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .drawer-lang {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 0;
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      text-align: left;
+    }
+    .footer-lang {
+      font-family: var(--font-serif);
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      padding: 0;
+    }
+
+    /* 英語表示時は日本語向けの字間・重複する英字ラベルを落とす */
+    html[lang="en"] .nav-en,
+    html[lang="en"] .section-eyebrow {
+      display: none;
+    }
+    html[lang="en"] .section-title,
+    html[lang="en"] .menu-name,
+    html[lang="en"] .faq-q {
+      letter-spacing: 0.01em;
+    }
+    html[lang="en"] .hero-lead {
+      letter-spacing: 0.02em;
+    }
+    html[lang="en"] .menu-name {
+      white-space: normal;
+    }
+    /* 英語の縦書きは1文字ずつ積み上がって崩れるので、縦書きの添え字は英語時に隠す */
+    html[lang="en"] .hero-mark-sub,
+    html[lang="en"] .vertical-note {
+      display: none;
+    }
+
     /* タブレット以上（768px〜） */
     @media (min-width: 768px) {
       .hero {
@@ -1161,10 +1229,6 @@
         min-height: 360px;
       }
 
-      .english-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 56px;
-      }
 
       .footer-top {
         grid-template-columns: 1.2fr 0.8fr;
@@ -1187,7 +1251,8 @@
 
       .mobile-header,
       .mobile-drawer,
-      .mobile-bottom-bar {
+      .mobile-bottom-bar,
+      .toc-firstview {
         display: none !important;
       }
 
@@ -1435,11 +1500,11 @@
         <li><a href="#menu"><span>お品書き</span><span class="nav-en">menu</span></a></li>
         <li><a href="#guide"><span>来店前のご案内</span><span class="nav-en">guide</span></a></li>
         <li><a href="#access"><span>営業時間・場所</span><span class="nav-en">access</span></a></li>
-        <li><a href="#english"><span>English</span><span class="nav-en">en</span></a></li>
       </ul>
     </nav>
 
     <div class="sidebar-footer">
+      <button type="button" class="lang-toggle sidebar-lang" data-lang-toggle>English</button>
       <a class="sidebar-map-cta" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7%20%E3%83%97%E3%83%A9%E3%82%B6%E9%AB%98%E5%86%86%E5%AF%BA1F" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
         <span>Googleマップで道順を開く</span>
@@ -1465,8 +1530,9 @@
         <span class="mobile-brand-sub">高円寺</span>
       </a>
       <div class="mobile-header-actions">
-        <a href="#english" class="mobile-en-link">English</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        <button type="button" class="mobile-en-link lang-toggle" data-lang-toggle>English</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="目次を開く">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
           <span>目次</span>
         </button>
       </div>
@@ -1479,7 +1545,20 @@
         <li><a href="#menu"><span>お品書き</span><span class="nav-en">menu</span></a></li>
         <li><a href="#guide"><span>来店前のご案内</span><span class="nav-en">before visiting</span></a></li>
         <li><a href="#access"><span>営業時間・場所</span><span class="nav-en">hours &amp; access</span></a></li>
-        <li><a href="#english"><span>English Guide</span><span class="nav-en">for visitors</span></a></li>
+        <li><button type="button" class="lang-toggle drawer-lang" data-lang-toggle>English</button></li>
+      </ul>
+    </nav>
+
+    <!-- 開いた瞬間に全部見える目次（スクロール後は上のハンバーガーからも開ける） -->
+    <nav class="toc-firstview" aria-label="目次">
+      <span class="toc-firstview-label">目次</span>
+      <ul class="toc-firstview-list">
+        <li><a href="#notice">お知らせ</a></li>
+        <li><a href="#craft">名物と技</a></li>
+        <li><a href="#menu">お品書き</a></li>
+        <li><a href="#guide">来店前のご案内</a></li>
+        <li><a href="#access">営業時間・場所</a></li>
+        <li><button type="button" class="lang-toggle toc-lang" data-lang-toggle>English</button></li>
       </ul>
     </nav>
 
@@ -1785,135 +1864,6 @@
         </div>
       </section>
 
-      <!-- 外国人客向け英語セクション -->
-      <section class="section english-section" id="english" lang="en">
-        <div class="section-inner">
-          <div class="section-header">
-            <span class="section-eyebrow">for visitors</span>
-            <h2 class="section-title">English Guide</h2>
-            <p class="section-desc">Tempura Tensuke is our 12-seat counter tempura shop in Koenji, open since 1987. We fry each piece fresh and serve it one by one at the counter, including our signature Tamago-ten (a fresh egg cracked directly into the hot oil, fried to a runny yolk).</p>
-          </div>
-
-          <div class="english-grid">
-            <div>
-              <h3 class="en-subhead">Menu (guide prices, tax included)</h3>
-
-              <div class="en-group">
-                <h4 class="en-group-title">Tendon</h4>
-                <ul class="menu-list en-menu-list">
-                  <li class="menu-item">
-                    <div class="menu-row">
-                      <div class="menu-name-group">
-                        <span class="menu-name">Ebi Tendon</span>
-                      </div>
-                      <span class="menu-leader" aria-hidden="true"></span>
-                      <span class="menu-price"><span class="menu-price-num">2,100</span><span class="menu-price-unit">JPY</span></span>
-                    </div>
-                    <p class="menu-sub">Prawn tempura rice bowl</p>
-                  </li>
-
-                  <li class="menu-item">
-                    <div class="menu-row">
-                      <div class="menu-name-group">
-                        <span class="menu-name">Tamago Tendon</span>
-                      </div>
-                      <span class="menu-leader" aria-hidden="true"></span>
-                      <span class="menu-price"><span class="menu-price-num">1,900</span><span class="menu-price-unit">JPY</span></span>
-                    </div>
-                    <p class="menu-sub">Tempura rice bowl with Tamago-ten (fresh egg cracked directly into the hot oil, fried to a runny yolk)</p>
-                  </li>
-
-                  <li class="menu-item">
-                    <div class="menu-row">
-                      <div class="menu-name-group">
-                        <span class="menu-name">Tendon</span>
-                      </div>
-                      <span class="menu-leader" aria-hidden="true"></span>
-                      <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">JPY</span></span>
-                    </div>
-                    <p class="menu-sub">Tempura rice bowl</p>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="en-group">
-                <h4 class="en-group-title">Signature</h4>
-                <ul class="menu-list en-menu-list">
-                  <li class="menu-item">
-                    <div class="menu-row">
-                      <div class="menu-name-group">
-                        <span class="menu-name">Tamago Lunch</span>
-                        <span class="menu-badge">Signature</span>
-                      </div>
-                      <span class="menu-leader" aria-hidden="true"></span>
-                      <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">JPY</span></span>
-                    </div>
-                    <p class="menu-sub">Includes Tamago-ten (fresh egg cracked directly into the hot oil, fried to a runny yolk), served piece by piece</p>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="en-group">
-                <h4 class="en-group-title">Lunch Set</h4>
-                <ul class="menu-list en-menu-list">
-                  <li class="menu-item">
-                    <div class="menu-row">
-                      <div class="menu-name-group">
-                        <span class="menu-name">A Lunch</span>
-                      </div>
-                      <span class="menu-leader" aria-hidden="true"></span>
-                      <span class="menu-price"><span class="menu-price-num">1,600</span><span class="menu-price-unit">JPY</span></span>
-                    </div>
-                    <p class="menu-sub">Counter lunch served piece by piece</p>
-                  </li>
-                </ul>
-              </div>
-
-              <p class="menu-footnote">Prices are tax-included guides and subject to change. Evening menu will be published after confirmation with the shop.</p>
-            </div>
-
-            <div>
-              <h3 class="en-subhead">Hours &amp; Access</h3>
-              <dl class="info-list tnum">
-                <div class="info-row">
-                  <dt>Lunch</dt>
-                  <dd>12:00–14:45 (Sat, Sun &amp; Holidays until 15:00)</dd>
-                </div>
-                <div class="info-row">
-                  <dt>Dinner</dt>
-                  <dd>Currently closed (lunch only)</dd>
-                </div>
-                <div class="info-row">
-                  <dt>Closed</dt>
-                  <dd>Mondays (following Tuesday if Monday is a national holiday)</dd>
-                </div>
-                <div class="info-row">
-                  <dt>Address</dt>
-                  <dd>Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo<span class="info-note">2-minute walk from JR Koenji Station North Exit</span></dd>
-                </div>
-                <div class="info-row">
-                  <dt>Phone</dt>
-                  <dd>
-                    <a href="tel:03-3223-8505" class="tel-inline">03-3223-8505</a>
-                    <span class="info-note">We may not be able to answer during service hours.</span>
-                  </dd>
-                </div>
-                <div class="info-row">
-                  <dt>Good to know</dt>
-                  <dd>12 counter seats · Seated in order of arrival (no reservations) · Cash only (no credit cards)</dd>
-                </div>
-              </dl>
-
-              <div class="action-row">
-                <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E9%AB%98%E5%86%86%E5%AF%BA%E5%8C%973-22-7%20%E3%83%97%E3%83%A9%E3%82%B6%E9%AB%98%E5%86%86%E5%AF%BA1F" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                  <span>Open directions in Google Maps</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- フッター（生成りの面） -->
@@ -1933,7 +1883,7 @@
             <li><a href="#menu">お品書き</a></li>
             <li><a href="#guide">来店前のご案内</a></li>
             <li><a href="#access">営業時間・場所</a></li>
-            <li><a href="#english">English Guide</a></li>
+            <li><button type="button" class="lang-toggle footer-lang" data-lang-toggle>English</button></li>
           </ul>
         </div>
 
@@ -1958,6 +1908,157 @@
     </a>
   </div>
 
+
+  <script>
+    /* 言語切替：Englishを押すとページ全体が英語に変わる（下に英語版を継ぎ足さない） */
+    (function () {
+      var dict = {
+      "高円寺・1987年": "Koenji · Since 1987",
+      "お知らせ": "Notice",
+      "名物と技": "Our Craft",
+      "お品書き": "Menu",
+      "来店前のご案内": "Before Visiting",
+      "営業時間・場所": "Hours & Access",
+      "Googleマップで道順を開く": "Open directions in Google Maps",
+      "高円寺駅北口 徒歩2分": "2 min from Koenji Sta. North Exit",
+      "電話 03-3223-8505": "Call 03-3223-8505",
+      "※営業中は出られない場合があります": "We may not answer during service",
+      "これは営業用に制作した試作サンプルです（店舗公式サイトではありません）": "This is a sample website made for a sales proposal (not the shop's official site)",
+      "高円寺": "Koenji",
+      "目次": "Contents",
+      "高円寺 天ぷら": "Koenji · Tempura",
+      "カウンター十二席。": "Twelve counter seats.",
+      "揚げたてを一品ずつ。": "Each piece fried and served one by one.",
+      "写真はイメージです": "Photo for illustration only",
+      "営業案内": "Hours",
+      "昼 12:00〜14:45（土日祝は 15:00まで）・月曜定休（祝日の場合は翌火曜）": "Lunch 12:00–14:45 (Sat, Sun & holidays until 15:00) · Closed Mondays (following Tuesday if Monday is a holiday)",
+      "ご来店前に": "Before you come",
+      "JR高円寺駅北口より徒歩2分。お並びいただいた順にご案内しております（現金のみ）。": "2-minute walk from JR Koenji Station North Exit. Seated in order of arrival. Cash only.",
+      "臨時休業": "Temporary closures",
+      "臨時休業のお知らせはここに掲載します。": "Any temporary closure will be announced here.",
+      "創業": "Founded",
+      "1987年": "1987",
+      "掲載・選出": "Featured in",
+      "ミシュランガイド東京2024 ビブグルマン／食べログ 天ぷら百名店2022": "Michelin Guide Tokyo 2024 Bib Gourmand / Tabelog Tempura Hyakumeiten 2022",
+      "一品ずつ、目の前で": "One by one, right in front of you",
+      "カウンター十二席、揚げたてを一品ずつ": "Twelve counter seats, each piece served fresh",
+      "当店のお席はカウンターの12席だけです。店主の栗原延幸が全席に目を配り、揚げたてを一番よい状態でお出しできる数にしています。大皿にはまとめず、鍋から上がった順に一品ずつ目の前へお出しします。": "We have just 12 counter seats. Owner-chef Kurihara keeps an eye on every seat, so each piece can be served at its best. Nothing is piled onto a platter: pieces come to you one by one, straight from the fryer.",
+      "1987年の創業から、JR高円寺駅の北口を出て歩いて2分の場所で続けております。": "Since opening in 1987, we have been two minutes' walk from the north exit of JR Koenji Station.",
+      "名物、玉子天": "Our signature, Tamago-ten",
+      "生玉子を油へ割り入れ、半熟に揚げ上げる玉子天": "Tamago-ten: a fresh egg cracked into hot oil, fried to a runny yolk",
+      "当店の名物は玉子天です。生玉子をそのまま油へ割り入れ、半熟に揚げ上げてカウンターの目の前でお出しします。": "Our signature is Tamago-ten. A fresh egg is cracked directly into the hot oil, fried to a runny yolk, and served right in front of you at the counter.",
+      "一品ずつお出しするランチにも、天丼にも玉子天が入る品をご用意しています。初めてお越しの方は、まず玉子ランチか玉子天丼からどうぞ。": "You can have Tamago-ten with our piece-by-piece lunch or in a tendon rice bowl. If it is your first visit, start with the Tamago Lunch or Tamago Tendon.",
+      "お品書きを見る": "See the menu",
+      "主な品と税込価格の目安です。最新の価格は店頭のお品書きでご確認ください。": "Guide prices, tax included. Please check the menu in the shop for the latest prices.",
+      "天丼": "Tendon",
+      "海老天丼": "Ebi Tendon",
+      "円": "JPY",
+      "海老の天ぷらをのせた天丼": "Prawn tempura rice bowl",
+      "玉子天丼": "Tamago Tendon",
+      "生玉子を半熟に揚げ上げた名物の玉子天をのせた天丼": "Rice bowl topped with our signature Tamago-ten (fresh egg fried to a runny yolk)",
+      "揚げたての天ぷらを丼で": "Freshly fried tempura over rice",
+      "名物": "Signature",
+      "玉子ランチ": "Tamago Lunch",
+      "生玉子から半熟に揚げ上げる玉子天付き。揚げたてをカウンターで一品ずつお出しします": "Includes Tamago-ten (fresh egg fried to a runny yolk), served piece by piece at the counter",
+      "ランチ・定食": "Lunch sets",
+      "Aランチ": "A Lunch",
+      "カウンターで揚げたてを一品ずつお出しするランチ": "Counter lunch, served piece by piece as it is fried",
+      "夜の営業について": "Evening service",
+      "現在は昼の部のみの営業です。夜の営業を再開する場合は、こちらでお知らせします。": "We are currently open for lunch only. If evening service resumes, we will announce it here.",
+      "※ 表示価格は税込の目安です。変更される場合があります。": "Prices are tax-included guides and subject to change.",
+      "来る前に知っておくと安心なこと": "Good to know before you come",
+      "初めてお越しになる方が迷わずに済むよう、当店の決まりごとをまとめました。": "A few house rules, so first-time visitors know what to expect.",
+      "席の予約はできますか？": "Can I reserve a seat?",
+      "お席のご予約は承っておらず、お並びいただいた順にご案内しております。時間帯によってお待ちいただく場合もございますが、どうぞご了承ください。": "We do not take reservations. Guests are seated in order of arrival, so you may need to wait at busy times. Thank you for understanding.",
+      "カウンターは何席ですか？": "How many counter seats are there?",
+      "全席に目が届き、揚げたてをそのままお出しできるよう、カウンター12席だけで営業しております。どの席でも鍋のすぐ前でお召し上がりいただけます。": "We serve just 12 counter seats, so every seat is within reach and each piece can be served the moment it is fried. Every seat is right in front of the fryer.",
+      "お支払いは現金のみですか？": "Is it cash only?",
+      "お会計は現金のみでお願いしております。カードはご利用いただけませんので、ご来店前にご用意ください。": "Yes, cash only. We cannot accept cards, so please bring cash with you.",
+      "営業時間と場所": "Hours & location",
+      "JR高円寺駅の北口から歩いて2分。プラザ高円寺の1階です。": "Two minutes' walk from the north exit of JR Koenji Station, on the first floor of Plaza Koenji.",
+      "店名": "Shop",
+      "天ぷら 天すけ（てんすけ）": "Tempura Tensuke",
+      "店主・創業": "Owner / Founded",
+      "栗原 延幸／1987年創業": "Kurihara / Founded in 1987",
+      "昼の部": "Lunch",
+      "12:00〜14:45（土日祝は 15:00まで）": "12:00–14:45 (Sat, Sun & holidays until 15:00)",
+      "夜の部": "Dinner",
+      "現在お休みしています": "Currently closed (lunch only)",
+      "定休日": "Closed",
+      "月曜（祝日の場合は翌火曜）": "Mondays (following Tuesday if Monday is a national holiday)",
+      "住所": "Address",
+      "東京都杉並区高円寺北3-22-7 プラザ高円寺1F": "Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo",
+      "JR高円寺駅 北口より徒歩2分": "2-minute walk from JR Koenji Station North Exit",
+      "電話": "Phone",
+      "※ 営業中は出られない場合があります。": "We may not be able to answer during service hours.",
+      "席・支払い": "Seats & payment",
+      "カウンター12席／お並び順でのご案内（予約不可）／現金のみ（カード不可）": "12 counter seats · Seated in order of arrival (no reservations) · Cash only (no cards)",
+      "電話する（03-3223-8505）": "Call us (03-3223-8505)",
+      "※ ご予約は承っておりません。営業中は電話に出られない場合があります。": "We do not take reservations, and may not be able to answer the phone during service.",
+      "東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口より徒歩2分）": "Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo (2 min from JR Koenji Station North Exit)",
+      "電話：": "Phone:",
+      "（営業中は出られない場合があります）／月曜定休（祝日の場合は翌火曜）": "(we may not answer during service) / Closed Mondays (following Tuesday if Monday is a holiday)",
+      "これは営業用に制作した試作サンプルです（店舗公式サイトではありません）。": "This is a sample website made for a sales proposal (not the shop's official site).",
+      "写真は試作用のフリー素材です。実店舗の写真に差し替えて納品します。": "Photos are free stock images for this sample, to be replaced with photos of the actual shop.",
+      "表示の価格や営業時間は変更される場合があります。": "Prices and hours shown may change.",
+      "電話する": "Call",
+      "東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口 徒歩2分）": "Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo (2 min from JR Koenji Station North Exit)"
+};
+      var attrDict = {
+      "揚げたての天ぷら定食のイメージ写真": "Tempura set meal (illustrative photo)",
+      "カウンターでお出しする天ぷら定食のイメージ写真": "Tempura set meal served at the counter (illustrative photo)",
+      "揚げたての天丼のイメージ写真": "Fresh tendon rice bowl (illustrative photo)",
+      "天丼のイメージ写真": "Tendon rice bowl (illustrative photo)",
+      "天ぷら 天すけの地図（東京都杉並区高円寺北3-22-7）": "Map to Tempura Tensuke (3-22-7 Koenji-kita, Suginami-ku, Tokyo)",
+      "目次を開く": "Open contents",
+      "目次": "Contents",
+      "お知らせと営業案内": "Notices and hours",
+      "クイックアクション": "Quick actions",
+      "サイトナビゲーション": "Site navigation",
+      "モバイルナビゲーション": "Mobile navigation",
+      "主要セクション": "Main sections",
+      "創業と掲載実績": "Founded and featured in",
+      "天ぷら 天すけ": "Tempura Tensuke"
+};
+      var nodes = [];
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.closest('[data-lang-toggle], script, style')) continue;
+        var key = node.nodeValue.trim();
+        if (key && dict[key]) nodes.push({ node: node, ja: node.nodeValue, en: node.nodeValue.replace(key, dict[key]) });
+      }
+      var attrs = [];
+      document.querySelectorAll('[alt], [title], [aria-label]').forEach(function (el) {
+        ['alt', 'title', 'aria-label'].forEach(function (name) {
+          var v = el.getAttribute(name);
+          if (v && attrDict[v]) attrs.push({ el: el, name: name, ja: v, en: attrDict[v] });
+        });
+      });
+      var titleJa = document.title;
+      var titleEn = 'Tempura Tensuke | Koenji, since 1987 (sample site)';
+      var current = 'ja';
+      function apply(lang) {
+        current = lang;
+        document.documentElement.lang = lang;
+        document.title = lang === 'en' ? titleEn : titleJa;
+        nodes.forEach(function (item) { item.node.nodeValue = lang === 'en' ? item.en : item.ja; });
+        attrs.forEach(function (item) { item.el.setAttribute(item.name, lang === 'en' ? item.en : item.ja); });
+        document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+          btn.textContent = lang === 'en' ? '日本語' : 'English';
+          btn.setAttribute('aria-label', lang === 'en' ? '日本語に切り替える' : 'Switch to English');
+        });
+        try { localStorage.setItem('tensuke-lang', lang); } catch (e) {}
+      }
+      document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () { apply(current === 'en' ? 'ja' : 'en'); });
+      });
+      var param = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('tensuke-lang'); } catch (e) {}
+      if (param === 'en' || (!param && saved === 'en')) apply('en');
+    })();
+  </script>
   <script>
     (function () {
       var header = document.getElementById('mobileHeader');
