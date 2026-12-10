@@ -82,12 +82,13 @@
 
     /* 試作サンプル帯 */
     .sample-banner {
-      background-color: var(--ink-primary);
-      color: var(--bg-kinari);
-      font-size: 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 0.6875rem;
       line-height: 1.5;
       letter-spacing: 0.04em;
-      padding: 8px 16px;
+      padding: 6px 16px;
+      border-bottom: 1px solid var(--line);
       text-align: center;
       position: relative;
       z-index: 40;
@@ -541,9 +542,9 @@
       display: none;
     }
 
-    /* お品書き：区分見出し＋ドットリーダー＋右揃え価格 */
+    /* お品書き（青柳ウェブサイト適用 v6.4）：価格は品名以下・ドットリーダー廃止・極薄実線・枠線バッジ廃止 */
     .menu-wrap {
-      max-width: 780px;
+      max-width: 720px;
     }
 
     .menu-group + .menu-group {
@@ -574,6 +575,8 @@
     .menu-row {
       display: flex;
       align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
       width: 100%;
     }
 
@@ -597,7 +600,7 @@
     }
 
     .menu-badge {
-      display: inline-block;
+      display: none;
       flex-shrink: 0;
       padding: 2px 8px;
       border: 1px solid var(--accent-gold);
@@ -613,6 +616,7 @@
     }
 
     .menu-leader {
+      display: none;
       flex: 1 1 auto;
       min-width: 12px;
       height: 2px;
@@ -636,18 +640,18 @@
 
     .menu-price-num {
       font-family: var(--font-serif);
-      font-size: 1.375rem;
+      font-size: 1.0625rem;
       font-weight: 500;
       line-height: 1;
       letter-spacing: 0.02em;
     }
 
     .menu-price-unit {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
       font-weight: 400;
-      color: var(--ink-secondary);
-      margin-left: 4px;
+      color: var(--ink-primary);
+      margin-left: 2px;
     }
 
     .menu-sub {
@@ -714,7 +718,7 @@
       }
 
       .menu-price-num {
-        font-size: 1.25rem;
+        font-size: 1rem;
       }
 
 
@@ -1590,7 +1594,7 @@
             </li>
             <li class="notice-item">
               <span class="notice-tag">ご来店前に</span>
-              <span>JR高円寺駅北口より徒歩2分。お並びいただいた順にご案内しております（現金のみ）。</span>
+              <span>JR高円寺駅北口より徒歩2分。ご予約は承っておらず、ご来店いただいた順にご案内いたします（お会計は現金のみ）。</span>
             </li>
             <li class="notice-item">
               <span class="notice-tag">臨時休業</span>
@@ -1651,7 +1655,7 @@
         </div>
       </section>
 
-      <!-- お品書き：区分見出し＋ドットリーダー＋右揃え価格＋アンカリング -->
+      <!-- お品書き：青柳ウェブサイト適用（価格は品名以下・点線廃止・バッジ廃止、名物は先頭配置と説明文で） -->
       <section class="section" id="menu">
         <div class="section-inner">
           <div class="section-header">
@@ -1661,7 +1665,7 @@
           </div>
 
           <div class="menu-wrap">
-            <!-- 天丼（先頭に海老天丼2,100円のアンカリングを維持） -->
+            <!-- 天丼 -->
             <div class="menu-group">
               <h3 class="menu-group-title">天丼</h3>
               <ul class="menu-list">
@@ -1670,7 +1674,6 @@
                     <div class="menu-name-group">
                       <span class="menu-name">海老天丼</span>
                     </div>
-                    <span class="menu-leader" aria-hidden="true"></span>
                     <span class="menu-price"><span class="menu-price-num">2,100</span><span class="menu-price-unit">円</span></span>
                   </div>
                   <p class="menu-sub">海老の天ぷらをのせた天丼</p>
@@ -1681,7 +1684,6 @@
                     <div class="menu-name-group">
                       <span class="menu-name">玉子天丼</span>
                     </div>
-                    <span class="menu-leader" aria-hidden="true"></span>
                     <span class="menu-price"><span class="menu-price-num">1,900</span><span class="menu-price-unit">円</span></span>
                   </div>
                   <p class="menu-sub">生玉子を半熟に揚げ上げた名物の玉子天をのせた天丼</p>
@@ -1692,7 +1694,6 @@
                     <div class="menu-name-group">
                       <span class="menu-name">天丼</span>
                     </div>
-                    <span class="menu-leader" aria-hidden="true"></span>
                     <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">円</span></span>
                   </div>
                   <p class="menu-sub">揚げたての天ぷらを丼で</p>
@@ -1708,9 +1709,7 @@
                   <div class="menu-row">
                     <div class="menu-name-group">
                       <span class="menu-name">玉子ランチ</span>
-                      <span class="menu-badge">名物</span>
                     </div>
-                    <span class="menu-leader" aria-hidden="true"></span>
                     <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">円</span></span>
                   </div>
                   <p class="menu-sub">生玉子から半熟に揚げ上げる玉子天付き。揚げたてをカウンターで一品ずつお出しします</p>
@@ -1727,7 +1726,6 @@
                     <div class="menu-name-group">
                       <span class="menu-name">Aランチ</span>
                     </div>
-                    <span class="menu-leader" aria-hidden="true"></span>
                     <span class="menu-price"><span class="menu-price-num">1,600</span><span class="menu-price-unit">円</span></span>
                   </div>
                   <p class="menu-sub">カウンターで揚げたてを一品ずつお出しするランチ</p>
@@ -1762,7 +1760,7 @@
                 <span class="faq-q">席の予約はできますか？</span>
                 <span class="faq-mark" aria-hidden="true">＋</span>
               </summary>
-              <p class="faq-a">お席のご予約は承っておらず、お並びいただいた順にご案内しております。時間帯によってお待ちいただく場合もございますが、どうぞご了承ください。</p>
+              <p class="faq-a">ご予約は承っておりません。ご来店いただいた順にお席へご案内いたします。時間帯によってお待ちいただく場合がございます。</p>
             </details>
 
             <details class="faq-item">
@@ -1771,7 +1769,7 @@
                 <span class="faq-q">カウンターは何席ですか？</span>
                 <span class="faq-mark" aria-hidden="true">＋</span>
               </summary>
-              <p class="faq-a">全席に目が届き、揚げたてをそのままお出しできるよう、カウンター12席で営業しております。どの席でも鍋のすぐ前でお召し上がりいただけます。</p>
+              <p class="faq-a">お席はカウンター12席のご用意でございます。どの席でも鍋のすぐ前で、揚げたてを一品ずつお召し上がりいただけます。</p>
             </details>
 
             <details class="faq-item">
@@ -1780,7 +1778,7 @@
                 <span class="faq-q">お支払いは現金のみですか？</span>
                 <span class="faq-mark" aria-hidden="true">＋</span>
               </summary>
-              <p class="faq-a">お会計は現金のみでお願いしております。カードはご利用いただけませんので、ご来店前にご用意ください。</p>
+              <p class="faq-a">お会計は現金にて承っております。クレジットカードおよび電子マネーのお取り扱いはございません。</p>
             </details>
           </div>
         </div>
@@ -1842,7 +1840,7 @@
                 </a>
                 <a href="tel:03-3223-8505" class="btn-secondary tnum">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span>電話する（03-3223-8505）</span>
+                  <span>電話（予約不可・03-3223-8505）</span>
                 </a>
               </div>
               <p class="action-note">※ ご予約は承っておりません。営業中は電話に出られない場合があります。</p>
@@ -1904,7 +1902,7 @@
     </a>
     <a href="tel:03-3223-8505" class="mobile-bottom-btn mobile-bottom-btn--secondary">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span>電話する</span>
+      <span>電話（予約不可）</span>
     </a>
   </div>
 
@@ -1933,7 +1931,7 @@
       "営業案内": "Hours",
       "昼 12:00〜14:45（土日祝は 15:00まで）・月曜定休（祝日の場合は翌火曜）": "Lunch 12:00–14:45 (Sat, Sun & holidays until 15:00) · Closed Mondays (following Tuesday if Monday is a holiday)",
       "ご来店前に": "Before you come",
-      "JR高円寺駅北口より徒歩2分。お並びいただいた順にご案内しております（現金のみ）。": "2-minute walk from JR Koenji Station North Exit. Seated in order of arrival. Cash only.",
+      "JR高円寺駅北口より徒歩2分。ご予約は承っておらず、ご来店いただいた順にご案内いたします（お会計は現金のみ）。": "2-minute walk from JR Koenji Station North Exit. Walk-in only, seated in order of arrival. Please note that we accept cash only (Japanese yen).",
       "臨時休業": "Temporary closures",
       "臨時休業のお知らせはここに掲載します。": "Any temporary closure will be announced here.",
       "創業": "Founded",
@@ -1969,11 +1967,11 @@
       "来る前に知っておくと安心なこと": "Good to know before you come",
       "初めてお越しになる方が迷わずに済むよう、当店の決まりごとをまとめました。": "A few house rules, so first-time visitors know what to expect.",
       "席の予約はできますか？": "Can I reserve a seat?",
-      "お席のご予約は承っておらず、お並びいただいた順にご案内しております。時間帯によってお待ちいただく場合もございますが、どうぞご了承ください。": "We do not take reservations. Guests are seated in order of arrival, so you may need to wait at busy times. Thank you for understanding.",
+      "ご予約は承っておりません。ご来店いただいた順にお席へご案内いたします。時間帯によってお待ちいただく場合がございます。": "Walk-in only — we do not take reservations. Seating is on a first-come, first-served basis, so you may need to wait at busy times.",
       "カウンターは何席ですか？": "How many counter seats are there?",
-      "全席に目が届き、揚げたてをそのままお出しできるよう、カウンター12席で営業しております。どの席でも鍋のすぐ前でお召し上がりいただけます。": "We serve 12 counter seats, so every seat is within reach and each piece can be served the moment it is fried. Every seat is right in front of the fryer.",
+      "お席はカウンター12席のご用意でございます。どの席でも鍋のすぐ前で、揚げたてを一品ずつお召し上がりいただけます。": "We offer 12 counter seats, serving each piece freshly fried. Every seat is right in front of the fryer.",
       "お支払いは現金のみですか？": "Is it cash only?",
-      "お会計は現金のみでお願いしております。カードはご利用いただけませんので、ご来店前にご用意ください。": "Yes, cash only. We cannot accept cards, so please bring cash with you.",
+      "お会計は現金にて承っております。クレジットカードおよび電子マネーのお取り扱いはございません。": "Please note that we accept cash only (Japanese yen). Credit cards and e-money are not accepted.",
       "営業時間と場所": "Hours & location",
       "JR高円寺駅の北口から歩いて2分。プラザ高円寺の1階です。": "Two minutes' walk from the north exit of JR Koenji Station, on the first floor of Plaza Koenji.",
       "店名": "Shop",
@@ -1993,7 +1991,7 @@
       "※ 営業中は出られない場合があります。": "We may not be able to answer during service hours.",
       "席・支払い": "Seats & payment",
       "カウンター12席／お並び順でのご案内（予約不可）／現金のみ（カード不可）": "12 counter seats · Seated in order of arrival (no reservations) · Cash only (no cards)",
-      "電話する（03-3223-8505）": "Call us (03-3223-8505)",
+      "電話（予約不可・03-3223-8505）": "Call (no reservations · 03-3223-8505)",
       "※ ご予約は承っておりません。営業中は電話に出られない場合があります。": "We do not take reservations, and may not be able to answer the phone during service.",
       "東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口より徒歩2分）": "Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo (2 min from JR Koenji Station North Exit)",
       "電話：": "Phone:",
@@ -2001,7 +1999,7 @@
       "これは営業用に制作した試作サンプルです（店舗公式サイトではありません）。": "This is a sample website made for a sales proposal (not the shop's official site).",
       "写真は試作用のフリー素材です。実店舗の写真に差し替えて納品します。": "Photos are free stock images for this sample, to be replaced with photos of the actual shop.",
       "表示の価格や営業時間は変更される場合があります。": "Prices and hours shown may change.",
-      "電話する": "Call",
+      "電話（予約不可）": "Call (no reservations)",
       "東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口 徒歩2分）": "Plaza Koenji 1F, 3-22-7 Koenji-kita, Suginami-ku, Tokyo (2 min from JR Koenji Station North Exit)"
 };
       var attrDict = {
