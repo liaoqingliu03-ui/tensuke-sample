@@ -8,7 +8,7 @@
   <meta name="description" content="JR高円寺駅北口から徒歩2分。1987年創業の天ぷら専門店「天すけ」の試作ホームページサンプルです。カウンター12席、名物の玉子天やお品書きの目安、営業時間、アクセスをご案内します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-kinari: #F7F4EE;
@@ -22,6 +22,7 @@
       --line: rgba(34, 32, 30, 0.12);
       --line-strong: rgba(34, 32, 30, 0.22);
       --font-serif: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      --font-brush: "Yuji Syuku", "Shippori Mincho", serif;
       --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
       --sidebar-w: 204px;
       --mobile-header-h: 56px;
@@ -108,6 +109,11 @@
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(6px);
     }
+
+    /* 店名ロゴ：看板の筆文字（「天」大・「すけ」小）に寄せる。店名以外には使わない */
+    .shop-name { font-family: var(--font-brush); font-weight: 400; }
+    .shop-name .ten { font-size: 1.38em; }
+    .shop-name .suke { font-size: 0.8em; }
 
     .mobile-brand {
       display: flex;
@@ -1493,7 +1499,7 @@
   <!-- PC固定左サイドバー -->
   <aside class="sidebar" aria-label="サイトナビゲーション">
     <div class="sidebar-brand">
-      <a href="#top" class="sidebar-logo">天ぷら 天すけ</a>
+      <a href="#top" class="sidebar-logo">天ぷら <span class="shop-name"><span class="ten">天</span><span class="suke">すけ</span></span></a>
       <span class="sidebar-since tnum">高円寺・1987年</span>
     </div>
 
@@ -1530,7 +1536,7 @@
     <!-- スマホ・タブレット用上部バー -->
     <header class="mobile-header" id="mobileHeader">
       <a href="#top" class="mobile-brand">
-        <span>天すけ</span>
+        <span><span class="shop-name"><span class="ten">天</span><span class="suke">すけ</span></span></span>
         <span class="mobile-brand-sub">高円寺</span>
       </a>
       <div class="mobile-header-actions">
@@ -1576,7 +1582,7 @@
         <div class="hero-inner">
           <h1 class="hero-mark">
             <span class="hero-mark-sub">高円寺 天ぷら</span>
-            天すけ
+            <span class="shop-name"><span class="ten">天</span><span class="suke">すけ</span></span>
           </h1>
           <p class="hero-lead">カウンター十二席。<br>揚げたてを一品ずつ。</p>
         </div>
@@ -1710,7 +1716,7 @@
                     <div class="menu-name-group">
                       <span class="menu-name">玉子ランチ</span>
                     </div>
-                    <span class="menu-price"><span class="menu-price-num">1,800</span><span class="menu-price-unit">円</span></span>
+                    <span class="menu-price"><span class="menu-price-num">1,900</span><span class="menu-price-unit">円</span></span>
                   </div>
                   <p class="menu-sub">生玉子から半熟に揚げ上げる玉子天付き。揚げたてをカウンターで一品ずつお出しします</p>
                 </li>
@@ -1869,7 +1875,7 @@
       <div class="footer-inner">
         <div class="footer-top">
           <div>
-            <p class="footer-brand">天ぷら 天すけ</p>
+            <p class="footer-brand">天ぷら <span class="shop-name"><span class="ten">天</span><span class="suke">すけ</span></span></p>
             <p class="footer-meta tnum">
               東京都杉並区高円寺北3-22-7 プラザ高円寺1F（JR高円寺駅北口 徒歩2分）<br>
               電話：<a href="tel:03-3223-8505">03-3223-8505</a>（営業中は出られない場合があります）／月曜定休（祝日の場合は翌火曜）
