@@ -1492,6 +1492,12 @@
         padding: 72px 64px 56px;
       }
     }
+
+    /* clemy風演出（控えめ）: スクロール出現＋数字カウントアップ。案内情報を遅らせない */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(14px); clip-path: inset(0 0 12% 0); transition: opacity .7s ease, transform .7s ease, clip-path .7s ease; }
+      .reveal.is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+    }
   </style>
 </head>
 <body>
@@ -1615,7 +1621,7 @@
         <div class="facts-strip-inner tnum">
           <div class="facts-item">
             <span class="facts-label">創業</span>
-            <span>1987年</span>
+            <span><span class="countup" data-to="1987">1987</span>年</span>
           </div>
           <div class="facts-item">
             <span class="facts-label">掲載・選出</span>
@@ -1942,6 +1948,7 @@
       "臨時休業のお知らせはここに掲載します。": "Any temporary closure will be announced here.",
       "創業": "Founded",
       "1987年": "1987",
+      "年": "",
       "掲載・選出": "Featured in",
       "ミシュランガイド東京2024 ビブグルマン／食べログ 天ぷら百名店2022": "Michelin Guide Tokyo 2024 Bib Gourmand / Tabelog Tempura Hyakumeiten 2022",
       "一品ずつ、目の前で": "One by one, right in front of you",
@@ -2113,6 +2120,39 @@
       drawer.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', closeDrawer);
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var targets = document.querySelectorAll('.editorial-section, .section, .facts-strip');
+      if (!reduce && 'IntersectionObserver' in window) {
+        targets.forEach(function (el) { el.classList.add('reveal'); });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        targets.forEach(function (el) { io.observe(el); });
+        // 数字カウントアップ（創業年）
+        document.querySelectorAll('.countup').forEach(function (el) {
+          var to = parseInt(el.getAttribute('data-to'), 10);
+          var cio = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            cio.disconnect();
+            var start = null;
+            function step(ts) {
+              if (!start) start = ts;
+              var t = Math.min((ts - start) / 900, 1);
+              el.textContent = String(Math.round((to - 39) + 39 * t));
+              if (t < 1) requestAnimationFrame(step); else el.textContent = String(to);
+            }
+            requestAnimationFrame(step);
+          }, { threshold: 0.4 });
+          cio.observe(el);
+        });
+      }
     })();
   </script>
 </body>
